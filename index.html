@@ -1,1 +1,913 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>African Peoples' News</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Color Variables */
+        :root {
+            --green: #00843D; /* African green */
+            --yellow: #F7D018; /* African yellow */
+            --red: #DE2910; /* African red */
+            --black: #000000; /* Black */
+            --brown: #6B4226; /* Earth tone */
+            --light-brown: #D7C4AB; /* Light earth tone */
+            --white: #FFFFFF; /* White */
+        }
+        
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f9f9f9;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        a {
+            text-decoration: none;
+            color: var(--black);
+            transition: color 0.3s;
+        }
+        
+        a:hover {
+            color: var(--red);
+        }
+        
+        button, .btn {
+            background-color: var(--green);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        button:hover, .btn:hover {
+            background-color: var(--red);
+        }
+        
+        .section-title {
+            color: var(--green);
+            border-bottom: 2px solid var(--yellow);
+            padding-bottom: 10px;
+            margin: 30px 0 20px;
+            font-size: 1.8rem;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: var(--green);
+            color: white;
+            padding: 15px 0;
+        }
+        
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--yellow);
+        }
+        
+        .search-login {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .search-bar {
+            display: flex;
+        }
+        
+        .search-bar input {
+            padding: 8px;
+            border: none;
+            border-radius: 4px 0 0 4px;
+        }
+        
+        .search-bar button {
+            border-radius: 0 4px 4px 0;
+            padding: 8px 12px;
+        }
+        
+        .user-login a {
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .user-login a:hover {
+            color: var(--yellow);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            justify-content: center;
+            gap: 25px;
+            padding: 15px 0;
+        }
+        
+        nav a {
+            color: white;
+            font-weight: 500;
+            font-size: 1.1rem;
+        }
+        
+        nav a:hover {
+            color: var(--yellow);
+        }
+        
+        /* Breaking News Banner */
+        .breaking-news {
+            background-color: var(--red);
+            color: white;
+            padding: 12px 0;
+        }
+        
+        .breaking-news-content {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .breaking-label {
+            background-color: var(--yellow);
+            color: var(--black);
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+        
+        .news-ticker {
+            flex-grow: 1;
+            overflow: hidden;
+            position: relative;
+            height: 24px;
+        }
+        
+        .ticker-content {
+            position: absolute;
+            white-space: nowrap;
+            animation: ticker 30s linear infinite;
+        }
+        
+        @keyframes ticker {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+        
+        /* Featured Stories */
+        .featured-stories {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .hero-story {
+            background-color: var(--light-brown);
+            padding: 20px;
+            border-radius: 8px;
+            height: 400px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+        }
+        
+        .hero-title {
+            font-size: 2.2rem;
+            color: var(--black);
+            margin-bottom: 10px;
+        }
+        
+        .hero-summary {
+            font-size: 1.1rem;
+            color: #444;
+        }
+        
+        .story-carousel {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .carousel-item {
+            background-color: var(--light-brown);
+            padding: 15px;
+            border-radius: 8px;
+            flex: 1;
+        }
+        
+        .carousel-title {
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+        }
+        
+        /* Local News */
+        .region-filters {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .region-btn {
+            background-color: var(--light-brown);
+            border: none;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+        
+        .region-btn.active {
+            background-color: var(--green);
+            color: white;
+        }
+        
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .news-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .news-content {
+            padding: 15px;
+        }
+        
+        .news-title {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+        
+        /* Politics, Business, Sport, Lifestyle Sections */
+        .category-section {
+            margin: 40px 0;
+        }
+        
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        /* Opinion Section */
+        .opinion-columns {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .opinion-card {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .author {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .author-avatar {
+            width: 40px;
+            height: 40px;
+            background-color: var(--brown);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+        
+        /* Multimedia */
+        .media-tabs {
+            display: flex;
+            gap: 5px;
+            margin-bottom: 20px;
+        }
+        
+        .media-tab {
+            padding: 10px 20px;
+            background-color: var(--light-brown);
+            border-radius: 4px 4px 0 0;
+            cursor: pointer;
+        }
+        
+        .media-tab.active {
+            background-color: var(--green);
+            color: white;
+        }
+        
+        .media-content {
+            background-color: white;
+            padding: 20px;
+            border-radius: 0 8px 8px 8px;
+            min-height: 200px;
+        }
+        
+        /* Weather Widget */
+        .weather-widget {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            margin: 40px 0;
+        }
+        
+        .weather-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .weather-content {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .temperature {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--green);
+        }
+        
+        /* Newsletter */
+        .newsletter {
+            background-color: var(--green);
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+            margin: 40px 0;
+        }
+        
+        .newsletter h2 {
+            margin-bottom: 20px;
+        }
+        
+        .newsletter-form {
+            display: flex;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        .newsletter-form input {
+            flex-grow: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 4px 0 0 4px;
+        }
+        
+        .newsletter-form button {
+            border-radius: 0 4px 4px 0;
+        }
+        
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .social-icons a {
+            color: white;
+            font-size: 1.5rem;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--black);
+            color: white;
+            padding: 40px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-column h3 {
+            color: var(--yellow);
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column a {
+            color: #ddd;
+        }
+        
+        .footer-column a:hover {
+            color: var(--yellow);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #444;
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 900px) {
+            .featured-stories {
+                grid-template-columns: 1fr;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .header-top {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .news-ticker {
+                display: none;
+            }
+            
+            .hero-title {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header with Navigation -->
+    <header>
+        <div class="container">
+            <div class="header-top">
+                <div class="logo">AFRICAN PEOPLES' NEWS</div>
+                <div class="search-login">
+                    <div class="search-bar">
+                        <input type="text" placeholder="Search...">
+                        <button><i class="fas fa-search"></i></button>
+                    </div>
+                    <div class="user-login">
+                        <a href="#"><i class="fas fa-user"></i> Sign In</a>
+                    </div>
+                </div>
+            </div>
+            
+            <nav>
+                <ul>
+                    <li><a href="#">News</a></li>
+                    <li><a href="#">Politics</a></li>
+                    <li><a href="#">Business</a></li>
+                    <li><a href="#">Sport</a></li>
+                    <li><a href="#">Lifestyle</a></li>
+                    <li><a href="#">Opinion</a></li>
+                    <li><a href="#">Weather</a></li>
+                    <li><a href="#">Multimedia</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    
+    <!-- Breaking News Banner -->
+    <div class="breaking-news">
+        <div class="container">
+            <div class="breaking-news-content">
+                <div class="breaking-label">BREAKING NEWS</div>
+                <div class="news-ticker">
+                    <div class="ticker-content">
+                        Historic peace agreement signed in Ethiopia • Ghana announces new economic reforms • South Africa reaches Rugby World Cup semifinals • Nigeria launches new satellite • Kenya drought crisis worsens
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <main class="container">
+        <!-- Featured Stories -->
+        <section class="featured-stories">
+            <div class="hero-story">
+                <h2 class="hero-title">African Union Announces New Free Trade Agreement</h2>
+                <p class="hero-summary">The landmark agreement is set to create the largest free trade area in the world since the formation of the WTO, connecting 1.3 billion people across 54 countries.</p>
+            </div>
+            
+            <div class="story-carousel">
+                <div class="carousel-item">
+                    <h3 class="carousel-title">New Solar Farm to Power 500,000 Homes in Namibia</h3>
+                    <p>Largest renewable energy project in Southern Africa begins operation.</p>
+                </div>
+                <div class="carousel-item">
+                    <h3 class="carousel-title">Nigerian Film Industry Breaks Box Office Records</h3>
+                    <p>Nollywood continues its impressive growth with global recognition.</p>
+                </div>
+                <div class="carousel-item">
+                    <h3 class="carousel-title">South African Scientists Discover New Mineral</h3>
+                    <p>Breakthrough could revolutionize battery technology.</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Local News Highlights -->
+        <section class="category-section">
+            <h2 class="section-title">Local News Highlights</h2>
+            
+            <div class="region-filters">
+                <button class="region-btn active">All Regions</button>
+                <button class="region-btn">Gauteng</button>
+                <button class="region-btn">Western Cape</button>
+                <button class="region-btn">KwaZulu-Natal</button>
+                <button class="region-btn">Limpopo</button>
+                <button class="region-btn">Eastern Cape</button>
+            </div>
+            
+            <div class="news-grid">
+                <div class="news-card">
+                    <div class="news-content">
+                        <h3 class="news-title">Johannesburg Announces New Public Transport System</h3>
+                        <p>The city plans to invest R2.5 billion in upgrading transportation infrastructure over the next five years.</p>
+                    </div>
+                </div>
+                
+                <div class="news-card">
+                    <div class="news-content">
+                        <h3 class="news-title">Cape Town Water Conservation Efforts Praised</h3>
+                        <p>International environmental group recognizes city's response to drought crisis.</p>
+                    </div>
+                </div>
+                
+                <div class="news-card">
+                    <div class="news-content">
+                        <h3 class="news-title">Durban Beach Cleanup Sets World Record</h3>
+                        <p>15,000 volunteers collect 45 tons of waste in single-day initiative.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Politics & National Affairs -->
+        <section class="category-section">
+            <h2 class="section-title">Politics & National Affairs</h2>
+            
+            <div class="news-grid">
+                <div class="news-card">
+                    <div class="news-content">
+                        <h3 class="news-title">President to Address Nation on Economic Recovery Plan</h3>
+                        <p>Broadcast scheduled for Thursday evening as government seeks to boost investor confidence.</p>
+                    </div>
+                </div>
+                
+                <div class="news-card">
+                    <div class="news-content">
+                        <h3 class="news-title">Parliament Passes New Education Reform Bill</h3>
+                        <p>Legislation aims to improve access to quality education in rural areas.</p>
+                    </div>
+                </div>
+                
+                <div class="news-card">
+                    <div class="news-content">
+                        <h3 class="news-title">Election Observers Praise Peaceful Voting Process</h3>
+                        <p>International monitors highlight democratic progress in recent local elections.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Business & Economy -->
+        <section class="category-section">
+            <h2 class="section-title">Business & Economy</h2>
+            
+            <div class="news-grid">
+                <div class="news-card">
+                    <div class="news-content">
+                        <h3 class="news-title">JSE Reaches Record High Amid Global Rally</h3>
+                        <p>Mining and banking stocks lead gains as investor sentiment improves.</p>
+                    </div>
+                </div>
+                
+                <div class="news-card">
+                    <div class="news-content">
+                        <h3 class="news-title">Central Bank Holds Interest Rates Steady</h3>
+                        <p>Decision comes amid mixed signals on inflation and economic growth.</p>
+                    </div>
+                </div>
+                
+                <div class="news-card">
+                    <div class="news-content">
+                        <h3 class="news-title">Tech Startups Secure $50M in Funding</h3>
+                        <p>African fintech companies attract international venture capital.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Sport -->
+        <section class="category-section">
+            <h2 class="section-title">Sport</h2>
+            
+            <div class="news-grid">
+                <div class="news-card">
+                    <div class="news-content">
+                        <h3 class="news-title">Bafana Bafana Qualify for AFCON Quarterfinals</h3>
+                        <p>Team delivers impressive performance with 3-1 victory over Ghana.</p>
+                    </div>
+                </div>
+                
+                <div class="news-card">
+                    <div class="news-content">
+                        <h3 class="news-title">Springboks Prepare for Northern Tour</h3>
+                        <p>Coach announces squad for matches against England and Ireland.</p>
+                    </div>
+                </div>
+                
+                <div class="news-card">
+                    <div class="news-content">
+                        <h3 class="news-title">Local Runner Breaks Marathon Record</h3>
+                        <p>Cape Town athlete sets new national best time in New York race.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Lifestyle & Culture -->
+        <section class="category-section">
+            <h2 class="section-title">Lifestyle & Culture</h2>
+            
+            <div class="news-grid">
+                <div class="news-card">
+                    <div class="news-content">
+                        <h3 class="news-title">Cape Town Design Festival Celebrates African Creativity</h3>
+                        <p>Event showcases work from over 200 designers across the continent.</p>
+                    </div>
+                </div>
+                
+                <div class="news-card">
+                    <div class="news-content">
+                        <h3 class="news-title">Traditional Cuisine Makes Culinary Comeback</h3>
+                        <p>Chefs rediscover indigenous ingredients and cooking techniques.</p>
+                    </div>
+                </div>
+                
+                <div class="news-card">
+                    <div class="news-content">
+                        <h3 class="news-title">New Museum Honors Liberation Struggle Heroes</h3>
+                        <p>Interactive exhibition opens in Pretoria featuring untold stories.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Opinion & Editorials -->
+        <section class="category-section">
+            <h2 class="section-title">Opinion & Editorials</h2>
+            
+            <div class="opinion-columns">
+                <div class="opinion-card">
+                    <h3>The Economic Promise of African Integration</h3>
+                    <p>As the African Continental Free Trade Area begins implementation, we examine the opportunities and challenges ahead for creating a truly integrated African market.</p>
+                    <div class="author">
+                        <div class="author-avatar">JD</div>
+                        <div class="author-info">
+                            <strong>Jabu Dlamini</strong>
+                            <p>Economic Analyst</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="opinion-card">
+                    <h3>Youth Leadership in Climate Action</h3>
+                    <p>Young activists across Africa are leading the charge on environmental protection, offering innovative solutions to the climate crisis.</p>
+                    <div class="author">
+                        <div class="author-avatar">AK</div>
+                        <div class="author-info">
+                            <strong>Amina Keita</strong>
+                            <p>Environmental Writer</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="opinion-card">
+                    <h3>Preserving Cultural Heritage in a Digital Age</h3>
+                    <p>How technology can help safeguard Africa's rich cultural traditions while making them accessible to global audiences.</p>
+                    <div class="author">
+                        <div class="author-avatar">TM</div>
+                        <div class="author-info">
+                            <strong>Thabo Mbeki</strong>
+                            <p>Cultural Historian</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Multimedia Section -->
+        <section class="category-section">
+            <h2 class="section-title">Multimedia</h2>
+            
+            <div class="media-tabs">
+                <div class="media-tab active">Videos</div>
+                <div class="media-tab">Podcasts</div>
+                <div class="media-tab">Photo Essays</div>
+            </div>
+            
+            <div class="media-content">
+                <h3>Featured Video: Wildlife Conservation Success Stories</h3>
+                <p>How community-led initiatives are helping restore endangered species populations across Africa.</p>
+                <div style="background-color: #ddd; height: 200px; display: flex; align-items: center; justify-content: center; margin: 15px 0; border-radius: 4px;">
+                    [Video Player Placeholder]
+                </div>
+                <div class="media-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;">
+                    <div style="background-color: #eee; height: 100px; display: flex; align-items: center; justify-content: center;">Video 1</div>
+                    <div style="background-color: #eee; height: 100px; display: flex; align-items: center; justify-content: center;">Video 2</div>
+                    <div style="background-color: #eee; height: 100px; display: flex; align-items: center; justify-content: center;">Video 3</div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Weather Widget -->
+        <section class="weather-widget">
+            <div class="weather-header">
+                <h2>Weather</h2>
+                <div>
+                    <select>
+                        <option>Johannesburg</option>
+                        <option>Cape Town</option>
+                        <option>Durban</option>
+                        <option>Pretoria</option>
+                        <option>Port Elizabeth</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="weather-content">
+                <div class="temperature">28°C</div>
+                <div class="weather-details">
+                    <h3>Sunny</h3>
+                    <p>High: 30°C | Low: 18°C</p>
+                    <p>Humidity: 45% | Wind: 15 km/h</p>
+                </div>
+            </div>
+            
+            <div class="weather-forecast" style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-top: 20px;">
+                <div style="text-align: center;">
+                    <p>Mon</p>
+                    <p>30°C / 19°C</p>
+                </div>
+                <div style="text-align: center;">
+                    <p>Tue</p>
+                    <p>29°C / 18°C</p>
+                </div>
+                <div style="text-align: center;">
+                    <p>Wed</p>
+                    <p>31°C / 20°C</p>
+                </div>
+                <div style="text-align: center;">
+                    <p>Thu</p>
+                    <p>27°C / 17°C</p>
+                </div>
+                <div style="text-align: center;">
+                    <p>Fri</p>
+                    <p>26°C / 16°C</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Newsletter Signup -->
+        <section class="newsletter">
+            <h2>Stay Informed with Our Newsletter</h2>
+            <p>Get the latest news and insights delivered to your inbox daily</p>
+            
+            <form class="newsletter-form">
+                <input type="email" placeholder="Enter your email address">
+                <button type="submit">Subscribe</button>
+            </form>
+            
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+        </section>
+    </main>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>About Us</h3>
+                    <ul>
+                        <li><a href="#">Our Story</a></li>
+                        <li><a href="#">Editorial Team</a></li>
+                        <li><a href="#">Ethics Policy</a></li>
+                        <li><a href="#">Awards</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Connect</h3>
+                    <ul>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Advertise</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Media Kit</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Services</h3>
+                    <ul>
+                        <li><a href="#">Subscribe</a></li>
+                        <li><a href="#">Mobile Apps</a></li>
+                        <li><a href="#">Newsletters</a></li>
+                        <li><a href="#">Podcasts</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Legal</h3>
+                    <ul>
+                        <li><a href="#">Terms of Use</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Cookie Policy</a></li>
+                        <li><a href="#">GDPR</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 African Peoples' News. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // Simple JavaScript for interactive elements
+        document.addEventListener('DOMContentLoaded', function() {
+            // Region filter buttons
+            const regionButtons = document.querySelectorAll('.region-btn');
+            regionButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    regionButtons.forEach(btn => btn.classList.remove('active'));
+                    button.classList.add('active');
+                });
+            });
+            
+            // Media tabs
+            const mediaTabs = document.querySelectorAll('.media-tab');
+            mediaTabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    mediaTabs.forEach(t => t.classList.remove('active'));
+                    tab.classList.add('active');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
